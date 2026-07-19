@@ -48,12 +48,38 @@ gh auth login
 
 ### Шаг 2: Подключись к своему Codespace из Termux
 
+**Сначала выполни эту команду:**
+
 ```bash
-# Посмотреть все свои Codespaces
 gh codespace list
 ```
 
-Скопируй имя Codespace (например: `phanmaax84-Theme-xxx`).
+**Что такое `<ИМЯ>` и что туда писать?**
+
+После выполнения команды ты увидишь таблицу примерно такую:
+
+```
+NAME                              DISPLAY NAME    REPOSITORY           STATE
+phanmaax84-Theme-7f3k9p2q         Theme           phanmaax84/Theme     Running
+```
+
+**Что копировать?**  
+Копируй **всё** значение из колонки **NAME** (первая колонка).
+
+В примере выше имя Codespace = `phanmaax84-Theme-7f3k9p2q`
+
+---
+
+**Пример полной команды с реальным именем:**
+
+```bash
+gh codespace exec --codespace phanmaax84-Theme-7f3k9p2q -- "ollama run qwen2.5:3b 'Напиши шутку про кота'"
+```
+
+**Важно:**
+- Имя у каждого своё (оно заканчивается случайными буквами/цифрами).
+- **Обязательно** сначала выполни `gh codespace list` и скопируй оттуда.
+- Не пиши буквально `<ИМЯ>` — замени на реальное значение из таблицы.
 
 ### Способ A: Интерактивный чат (самый удобный)
 
@@ -149,10 +175,11 @@ gh codespace exec --codespace <name> -- "ollama pull llama3.2:3b"
 pkg install gh -y
 gh auth login
 
+# 1. Посмотри список и СКОПИРУЙ значение из колонки NAME
 gh codespace list
 
-# Замени <name> на реальное имя из списка
-gh codespace exec --codespace <name> -- "ollama run qwen2.5:3b 'Привет! Расскажи шутку'"
+# 2. Вставь вместо <ИМЯ> (пример)
+gh codespace exec --codespace phanmaax84-Theme-7f3k9p2q -- "ollama run qwen2.5:3b 'Привет! Расскажи шутку'"
 ```
 
 Готово! Всё работает на серверах GitHub, ты управляешь только из Termux.
